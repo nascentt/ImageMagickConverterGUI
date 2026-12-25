@@ -76,6 +76,9 @@ try {
     if (-not (Test-Path -LiteralPath $upstreamDestination)) { Copy-Item -LiteralPath $upstreamPath -Destination $upstreamDestination }
     Copy-Item -LiteralPath (Join-Path $repoRoot 'README.md') -Destination $publishPath
     Copy-Item -LiteralPath (Join-Path $repoRoot 'LICENSE') -Destination $publishPath
+    $docsImageDestination = Join-Path $publishPath 'docs/images'
+    New-Item -ItemType Directory -Force -Path $docsImageDestination | Out-Null
+    Copy-Item -LiteralPath (Join-Path $repoRoot 'docs/images/app-screenshot.png') -Destination $docsImageDestination
 
     $env:MAGICK_CONFIGURE_PATH = $bundlePath
     $bundledMagick = Join-Path $bundlePath 'magick.exe'
