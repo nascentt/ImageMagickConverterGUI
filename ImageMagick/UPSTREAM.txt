@@ -1,0 +1,10 @@
+Bundled ImageMagick runtime
+
+Project: ImageMagick
+Version: 7.1.2-38
+Build: portable Windows x64, Q16-HDRI, static
+Upstream release: https://github.com/ImageMagick/ImageMagick/releases/tag/7.1.2-38
+Archive: https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-38/ImageMagick-7.1.2-38-portable-Q16-HDRI-x64.7z
+Archive SHA-256: 709ceb8d7284812a6f0cf9ab233467271a8e5ed8915cb5383afe91e4fd1da320
+
+This application uses the upstream static magick.exe with its upstream XML/ICC configuration files. Its built-in delegates are reported by `magick -version`. The upstream LICENSE.txt and NOTICE.txt are included beside the executable. The separate compare/composite/conjure/identify/mogrify/montage/stream frontends and ChangeLog are not needed by this application and are not included.

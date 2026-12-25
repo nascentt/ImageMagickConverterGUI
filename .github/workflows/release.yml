@@ -1,0 +1,46 @@
+name: Build Windows release package
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  package-windows-x64:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Ensure 7-Zip is available
+        shell: pwsh
+        run: |
+          if (-not (Get-Command 7z.exe -ErrorAction SilentlyContinue) -and -not (Test-Path (Join-Path $env:ProgramFiles '7-Zip/7z.exe'))) {
+            choco install 7zip --yes --no-progress
+          }
+
+      - name: Build and package GUI with pinned ImageMagick runtime
+        id: package
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          $assetName = "ImageMagick-Converter-GUI-$env:RELEASE_TAG-win-x64.zip"
+          $assetPath = Join-Path $env:RUNNER_TEMP $assetName
+          ./scripts/Build-Release.ps1 -Version $env:RELEASE_TAG -OutputDirectory $env:RUNNER_TEMP
+          if (-not (Test-Path -LiteralPath $assetPath)) { throw "Release asset was not created: $assetPath" }
+          "asset_path=$assetPath" >> $env:GITHUB_OUTPUT
+
+      - name: Attach ZIP to GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.package.outputs.asset_path }}
+          overwrite_files: true
+          token: ${{ secrets.GITHUB_TOKEN }}

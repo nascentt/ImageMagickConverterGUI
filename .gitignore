@@ -1,0 +1,27 @@
+# .NET build output and intermediate files
+[Bb]in/
+[Oo]bj/
+
+# IDE user state
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Test and temporary output
+TestResults/
+*.tmp
+*.log
+
+# ImageMagick runtime is downloaded and bundled only into release packages
+ImageMagick/*
+!ImageMagick/UPSTREAM.txt
+
+# Release archives
+artifacts/
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
